@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#4778F5"><title>Tandem</title><link rel="stylesheet" href="styles.css"></head><body>
+<main id="setup" class="view" hidden><div class="card auth"><h1>Tandem setup needed</h1><p>Open <code>config.js</code> and paste your Supabase project URL and anon key. See README.md.</p></div></main>
+
+<main id="auth" class="view" hidden><form class="card auth" id="authform">
+ <div class="logo">Tandem</div><p class="muted">Draw, write and brainstorm together on an infinite canvas.</p>
+ <div class="tabs" role="tablist"><button type="button" role="tab" id="tlogin" aria-selected="true">Log in</button><button type="button" role="tab" id="tsign" aria-selected="false">Sign up</button></div>
+ <label id="unl" hidden>Username<input id="un" autocomplete="username" maxlength="24"></label>
+ <label>Email<input id="em" type="email" required autocomplete="email"></label>
+ <label>Password<input id="pw" type="password" required minlength="6" autocomplete="current-password"></label>
+ <div id="autherr" class="err" role="alert"></div>
+ <button class="primary" id="authgo">Log in</button></form></main>
+
+<div id="dash" class="view" hidden>
+ <header class="dh"><div class="logo">Tandem</div><input id="q" type="search" placeholder="Search projects" aria-label="Search projects"><button id="me" class="avbtn" aria-label="Account settings"></button></header>
+ <div class="dm"><div class="hero"><h1 id="hello"></h1><button class="primary" id="newp">+ New project</button></div>
+ <section><h2>Recent projects</h2><div id="mine" class="grid"></div></section>
+ <section><h2>Shared with me</h2><div id="shared" class="grid"></div></section></div></div>
+
+<div id="editor" hidden>
+ <canvas id="cv" aria-label="Infinite canvas" role="img"></canvas>
+ <div class="bar" id="ehead"><button class="t" id="back" aria-label="Back to dashboard">←</button><button class="t" id="ptb" aria-label="Toggle properties panel">☰</button><span id="eicon" class="eicon"></span><span id="ename"></span><span id="estat" class="muted" aria-live="polite"></span></div>
+ <div class="bar" id="eright"><div id="pres" aria-label="People online"></div><button class="t" id="share" aria-label="Share and members">👥</button><button class="t" id="psettings" aria-label="Project settings">⚙️</button></div>
+ <div class="bar" id="tools" role="toolbar" aria-label="Tools"></div>
+ <div class="bar" id="props" aria-label="Properties">
+  <div class="sw" id="sw"></div>
+  <label>Color <input type="color" id="col" value="#1d2330"></label>
+  <label>Thickness <input type="range" id="wid" min="1" max="40" value="4"></label>
+  <label>Opacity <input type="range" id="opa" min="10" max="100" value="100"></label>
+  <label>Font size <input type="range" id="fs" min="10" max="96" value="24"></label>
+  <div class="row"><button class="sm" id="bold" aria-pressed="false"><b>B</b></button><button class="sm" id="ital" aria-pressed="false"><i>I</i></button><button class="sm" id="del">Delete</button></div>
+  <div class="row"><button class="sm" id="grid" aria-pressed="true">Grid</button><button class="sm" id="fing" aria-pressed="true">Finger draw</button></div>
+  <div class="row"><button class="sm" id="exp">Export PNG</button><button class="sm" id="clr">Clear</button></div>
+ </div>
+ <div class="bar" id="zoom"><button class="t" id="zo" aria-label="Zoom out">−</button><span id="zl">100%</span><button class="t" id="zi" aria-label="Zoom in">+</button><button class="t" id="zr" aria-label="Reset view">⌂</button></div>
+ <textarea id="ed" aria-label="Edit text"></textarea>
+</div>
+<div id="modal" hidden></div><div id="toast" role="status"></div>
+<script src="canvas.js"></script><script type="module" src="app.js"></script></body></html>
